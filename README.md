@@ -1,6 +1,11 @@
 # 自动贩卖机 Vending Machine
 
-一个基于 **Node.js** 的命令行自动贩卖机模拟程序，零第三方依赖，可直接运行。模拟真实贩卖机的投币、选购、库存校验、找零与销售记录流程。
+一个基于 **Node.js** 的自动贩卖机模拟程序，包含两种形态：
+
+- **CLI 命令行版**：在终端中投币、选购、找零、查看销售记录
+- **Web 静态版**：浏览器中可直接访问的售货机页面，可部署到 Vercel
+
+零第三方依赖，核心业务逻辑与界面解耦，便于阅读和二次开发。
 
 ## ✨ 功能特性
 
@@ -16,7 +21,12 @@
 
 ```
 vending-machine/
-├── index.js              # 程序入口
+├── index.html            # Web 版页面入口
+├── vercel.json           # Vercel 静态部署配置
+├── assets/
+│   ├── style.css         # Web 版样式
+│   └── app.js            # Web 版浏览器端逻辑与交互
+├── index.js              # CLI 版程序入口
 ├── package.json
 ├── .gitignore
 ├── src/
@@ -28,15 +38,13 @@ vending-machine/
     └── machine.test.js  # 单元测试
 ```
 
-## 🚀 快速开始
+## 🚀 本地运行
+
+### CLI 命令行版
 
 环境要求：Node.js >= 14（无需安装任何依赖）。
 
 ```bash
-# 克隆仓库后进入目录
-cd vending-machine
-
-# 运行贩卖机
 npm start
 # 等价于
 node index.js
@@ -48,6 +56,19 @@ node index.js
 可用操作：[1] 投币  [2] 选购商品  [3] 退余额  [4] 销售记录  [0] 退出
 ```
 
+### Web 静态版
+
+任意静态服务器均可托管，例如：
+
+```bash
+# 在项目根目录
+npx serve .
+# 或
+python -m http.server 4173
+```
+
+然后浏览器打开对应地址即可。Web 版状态仅保存在当前页面，刷新后重置。
+
 ## 🧪 运行测试
 
 ```bash
@@ -55,6 +76,16 @@ npm test
 # 等价于
 node test/machine.test.js
 ```
+
+## ☁️ 部署到 Vercel
+
+本仓库为纯静态站点，可直接导入 Vercel：
+
+1. 打开 Vercel → **Add New → Project**，导入本 GitHub 仓库；
+2. Framework 选择 **Other**，无需构建命令，输出目录保持仓库根目录；
+3. 点击 **Deploy**，部署完成后获得线上访问地址。
+
+后续向 `main` 分支推送代码，Vercel 会自动重新部署。
 
 ## 🎮 使用示例
 
@@ -70,7 +101,6 @@ node test/machine.test.js
   C1  咖啡  5元  库存 10
 ==============================
 
-可用操作：[1] 投币  [2] 选购商品  [3] 退余额  [4] 销售记录  [0] 退出
 请输入操作编号：1
 请投入面额（1 / 5 / 10 / 20 元）：10
 已投入 10 元，当前余额 10 元
@@ -94,7 +124,7 @@ node test/machine.test.js
 ## 🧩 设计说明
 
 - **核心逻辑与界面解耦**：`VendingMachine` 类不依赖命令行，可被 Web 界面、测试或其他终端复用。
-- **零依赖**：仅使用 Node.js 内置模块（`readline`、`assert`），便于阅读和二次开发。
+- **零依赖**：仅使用 Node.js 内置模块（`readline`、`assert`），Web 版使用原生 HTML/CSS/JS，便于阅读和二次开发。
 - **易扩展**：新增商品、面额或支付方式时，只需在 `inventory.js` / `money.js` 中调整对应配置。
 
 ## 📄 License

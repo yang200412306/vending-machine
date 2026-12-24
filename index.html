@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自动贩卖机 · Vending Machine</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>🥤 自动贩卖机</h1>
+      <p>投币、选购、出货、找零 —— 浏览器端模拟售货机</p>
+    </header>
+
+    <section class="machine">
+      <!-- 货架 -->
+      <div class="shelf">
+        <h2 class="section-title">商品货架</h2>
+        <div id="grid" class="grid"></div>
+      </div>
+
+      <!-- 操作面板 -->
+      <aside class="panel">
+        <div class="balance-card">
+          <span class="balance-label">当前余额</span>
+          <span id="balance" class="balance-value">0 元</span>
+        </div>
+
+        <div class="actions">
+          <h3 class="section-title">投币</h3>
+          <div id="coins" class="coins"></div>
+          <button id="refund" class="btn btn-outline">↩️ 退余额</button>
+        </div>
+
+        <div id="message" class="message" aria-live="polite"></div>
+
+        <div class="records">
+          <h3 class="section-title">销售记录</h3>
+          <ul id="records" class="record-list"><li class="empty">暂无记录</li></ul>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <span>Node.js CLI 版见仓库 <code>src/</code>；本页面为 Web 静态版，状态仅保存在当前页面。</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
