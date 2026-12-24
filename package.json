@@ -1,0 +1,20 @@
+{
+  "name": "vending-machine",
+  "version": "1.0.0",
+  "description": "一个基于 Node.js 的命令行自动贩卖机模拟程序",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test/machine.test.js"
+  },
+  "keywords": [
+    "vending-machine",
+    "nodejs",
+    "cli",
+    "demo"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=14"
+  }
+}
